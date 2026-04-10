@@ -29,8 +29,10 @@ def test2():
 
     schema = client.create_schema()
     schema.add_field(field_name='id', datatype=DataType.INT64, is_primary=True, auto_id=True)
+    # schema.add_field(field_name='text', datatype=DataType.VARCHAR, max_length=6000, enable_analyzer=True)
     schema.add_field(field_name='text', datatype=DataType.VARCHAR, max_length=6000, enable_analyzer=True,
                      analyzer_params={"tokenizer": "jieba", "filter": ["cnalphanumonly"]})
+                     # analyzer_params={"type":"chinese"})
     # schema.add_field(field_name='text', datatype=DataType.VARCHAR, max_length=6000, enable_analyzer=True)
     schema.add_field(field_name='category', datatype=DataType.VARCHAR, max_length=1000)
     schema.add_field(field_name='sparse', datatype=DataType.SPARSE_FLOAT_VECTOR)
@@ -84,7 +86,7 @@ def test3():
     )
 
     # 解析文件内容
-    file_path = r'E:\my_project\RAG_PROJECT\datas\md\tech_report_0tfhhamx.md'
+    file_path = r'C:\Users\1\Desktop\RAG_PROJECT1\RAG_PROJECT\datas\md\tech_report_0tfhhamx.md'
     parser = MarkdownParser()
     docs = parser.parse_markdown_to_documents(file_path)
 
@@ -92,7 +94,7 @@ def test3():
 
 
 def test4():
-    """全文搜索测试"""
+    """全文搜索测试 -》langchain milvus"""
     vector_store = Milvus(
         embedding_function=None,
         collection_name='demo',
@@ -203,13 +205,13 @@ def test9():
     # )
 
     retriever = mv.vector_store_saved.as_retriever(
-        search_type='similarity',  # 仅返回相似度超过阈值的文档
+        search_type='similarity',
         search_kwargs={
-            "k": 3,
-            "score_threshold": 0.1,
-            "ranker_type": "rrf",
-            "ranker_params": {"k": 100},
-            'filter': {"category": "content"}
+            "k": 3,                     # 最终返回 3 条结果
+            "score_threshold": 0.3,     # 分数门槛
+            "ranker_type": "rrf",        # 重排序算法：RRF（融合排序）
+            "ranker_params": {"k": 30}, # 重排序的参数
+            'filter': {"category": "content"}  # 标量过滤
         }
     )
 
@@ -226,5 +228,5 @@ if __name__ == '__main__':
     # test6()
     # test7()
     # test8()
-    # test9()
-    test1()
+    test9()
+    # test1()

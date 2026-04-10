@@ -112,3 +112,5 @@ bge_embedding = BGEEmbeddings(
     device="cpu",  # 明确指定CPU，无需accelerate
     normalize_embeddings=True
 )
+
+

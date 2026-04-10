@@ -15,6 +15,13 @@ prompt = ChatPromptTemplate.from_messages([
     MessagesPlaceholder(variable_name='agent_scratchpad', optional=True),
 ])
 
+create_tool_calling_agent(
+    retriever,
+    "rag_retriever"
+    '搜索并返回关于‘半导体和芯片’的信息，内容涵盖：半导体和芯片的封装测试，光刻胶等'
+
+)
+
 agent = create_tool_calling_agent(llm, [retriever_tool], prompt)
 
 executor = AgentExecutor(agent=agent, tools=[retriever_tool])

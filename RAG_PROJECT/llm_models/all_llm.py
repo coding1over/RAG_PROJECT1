@@ -4,13 +4,13 @@ from langchain_openai import ChatOpenAI
 from utils.env_utils import OPENAI_API_KEY, DEEPSEEK_API_KEY
 
 llm = ChatOpenAI(  # openai的
-    temperature=0,
+    temperature=0.2,
     model='gpt-4o-mini',
-    api_key=OPENAI_API_KEY,
+    api_key="sk-zCCmcC0MvmHk7V8wWqc4hwzy0gdoiseJOtXJKEai3MZvweQ0",
     base_url="https://xiaoai.plus/v1")
 
 
-web_search_tool = TavilySearchResults(max_results=2)
+# web_search_tool = TavilySearchResults(max_results=2)
 
 # llm = ChatOpenAI(
 #     temperature=0.5,

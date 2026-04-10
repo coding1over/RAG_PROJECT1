@@ -80,7 +80,7 @@ class MarkdownParser:
 
 
 if __name__ == '__main__':
-    file_path = r'C:\Users\1\Desktop\RAG_PROJECT1\RAG_PROJECT\datas\md\tech_report_0ui655n3.md'
+    file_path = r'C:\Users\1\Desktop\RAG_PROJECT1\RAG_PROJECT\datas\md\tech_report_oqeclfmz.md'
     parser = MarkdownParser()
     docs = parser.parse_markdown_to_documents(file_path)
     for item in docs:

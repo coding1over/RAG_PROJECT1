@@ -25,8 +25,13 @@ def generate(state):
     docs = last_message.content
 
     # 提示模板
+    # prompt = PromptTemplate(
+    #     template="你是一个问答任务助手。请根据以下检索到的上下文内容回答问题。如果不知道答案，请直接说明。回答保持简洁。\n问题：{question} \n上下文：{context} \n回答：",
+    #     input_variables=["question", "context"],
+    # )
+
     prompt = PromptTemplate(
-        template="你是一个问答任务助手。请根据以下检索到的上下文内容回答问题。如果不知道答案，请直接说明。回答保持简洁。\n问题：{question} \n上下文：{context} \n回答：",
+        template="请基于提供的上下文资料，准确、专业地回答问题。禁止使用上下文以外的知识，禁止编造信息。回答需结构清晰、逻辑严谨、内容详实，可分要点描述。若资料无相关答案，请明确回复：“根据现有资料无法回答”。\n问题：{question} \n上下文：{context} \n回答：",
         input_variables=["question", "context"],
     )
     # 处理链
