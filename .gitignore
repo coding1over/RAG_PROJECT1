@@ -19,7 +19,7 @@ env/
 ENV/
 
 # IDE / 系统
-RAG_PROJECT/.idea/
+.idea/
 .vscode/
 *.swp
 .DS_Store
